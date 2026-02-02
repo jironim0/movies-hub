@@ -1,0 +1,13 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    padding-left: 16px;
+    padding-top: 23px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.slider__container {
+    width: 100%;
+}

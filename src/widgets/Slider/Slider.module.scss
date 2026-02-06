@@ -3,17 +3,16 @@
   height: 160px;
   flex-shrink: 0;
   position: relative;
-  overflow: hidden; // Это важно!
+  overflow: hidden; 
 
 
-  // Создаем обрезку пути (G-образную форму)
   clip-path: polygon(
-    28px 0,   /* Начало верхнего края */
+    28px 0, 
     100% 0,
     100% 100%,
     0 100%,
-    0 28px,   /* Конец левого края */
-    28px 28px /* Внутренний угол выреза */
+    0 28px,
+    28px 28px
   );
 }
 
@@ -23,20 +22,4 @@
   object-fit: cover;
   display: block;
   border-radius: 8px; 
-}
-
-.slide__plus {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 28px;
-  height: 28px;
-  background: #030A1B;
-  border-bottom-right-radius: 8px; 
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  z-index: 2;
-  pointer-events: none; 
 }

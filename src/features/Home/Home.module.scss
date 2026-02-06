@@ -42,3 +42,7 @@
     display: flex;
     gap: 8px;
 }
+
+.button__variant {
+    border: 1px solid var(--primary);
+}

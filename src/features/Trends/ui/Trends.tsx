@@ -11,7 +11,6 @@ export function Trends(){
     page: 1
   })
 
-  console.log("TRENDS: ", data?.items)
 
 
   if(isLoading) return <div>LOADING</div>

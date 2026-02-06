@@ -16,5 +16,6 @@ export const moviesApi = baseApi.injectEndpoints({
 })
 
 export const {
-    useFetchMoviesQuery
+    useFetchMoviesQuery,
+    useLazyFetchMoviesQuery
 } = moviesApi

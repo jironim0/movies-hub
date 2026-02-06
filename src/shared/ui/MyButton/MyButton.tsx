@@ -3,14 +3,14 @@ import type React from "react"
 import s from './MyButton.module.scss'
 
 export interface ButtonProps {
-    color?: 'primary' | 'secondary' | 'success' |'error';
-    variant?: 'outlined' | 'contained';
-    children: React.ReactNode;
-    disabled?: boolean;
-    className?: string;
-    startIcon?: React.ReactNode;
-    endIcon?: React.ReactNode;
-    onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
+    color?: 'primary' | 'secondary' | 'success' |'error',
+    variant?: 'outlined' | 'contained' | 'selected',
+    children: React.ReactNode,
+    disabled?: boolean,
+    className?: string,
+    startIcon?: React.ReactNode,
+    endIcon?: React.ReactNode,
+    onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void,
 }
 
 export const MyButton: React.FC<ButtonProps> = ({

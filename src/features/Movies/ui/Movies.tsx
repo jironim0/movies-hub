@@ -1,10 +1,10 @@
 import { IoIosArrowRoundForward } from 'react-icons/io'
 import s from './Movies.module.scss'
-import { useFetchMoviesQuery } from '../api/moviesApi'
+import { useFetchMoviesQuery, useLazyFetchMoviesQuery } from '../api/moviesApi'
 import Slider from '../../../widgets/Slider/Slider'
-
-
-
+import { SelectedSection } from '../../../widgets/SelectedSection/SelectedSection'
+import { moviesCollection } from '../module/mockData'
+import type { MovieThemeParam } from '../api/moviesApi.types'
 
 export function Movies(){
 
@@ -13,7 +13,15 @@ export function Movies(){
     page: 1
   })
 
-  console.log("MOVIES: ", data?.items)
+  const [fetchMovies, {data: updatedData, isFetching}]= useLazyFetchMoviesQuery()
+  console.log("DATA :", updatedData)
+  
+  const handleFetchMovies = (theme: MovieThemeParam) => {
+    fetchMovies({
+      theme: theme,
+      page: 1
+    })
+  }
 
   if(isLoading) return <div>Loader...</div>
 
@@ -27,7 +35,7 @@ export function Movies(){
       </div>
 
       <div className={s.selected__section}>
-
+        <SelectedSection items={moviesCollection} fetchMovies={handleFetchMovies}/>
       </div>
 
       <div className={s.slider__container}>

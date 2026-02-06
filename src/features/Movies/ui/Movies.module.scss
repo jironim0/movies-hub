@@ -6,8 +6,14 @@
     width: 100%;
     position: relative;
     z-index: 1;
+    gap: 17px;
 }
 
 .slider__container {
     width: 100%;
+}
+
+.head {
+    display: flex;
+    justify-content: space-between;
 }

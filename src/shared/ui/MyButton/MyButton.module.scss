@@ -18,15 +18,18 @@
 
     &--outlined {
         background-color: inherit;
-        outline: 1px solid var(--primary);
     }
 
     &--primary {
         color: var(--primary);
     }
 
+    &--secondary {
+        color: var(--secondary);
+    }
+
 }
 
-.startIcon {
+// .startIcon {
 
-}
+// }

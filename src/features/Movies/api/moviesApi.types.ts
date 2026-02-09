@@ -44,6 +44,6 @@ export type MovieThemeParam =
   | 'POPULAR_SERIES';
 
 export type GetMovieParams = {
-  theme: MovieThemeParam;
+  type: MovieThemeParam;
   page?: number;
 };

@@ -23,7 +23,6 @@ export const SelectedSection: FC<SelectedSectionProps> = ({items, fetchMovies}) 
     setActiveItemId(id)
 
     fetchMovies(type)
-    console.log('TYPE: ', type)
   }
 
   const viewportRef = useRef<HTMLDivElement>(null);

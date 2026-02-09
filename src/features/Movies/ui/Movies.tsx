@@ -4,28 +4,40 @@ import { useFetchMoviesQuery, useLazyFetchMoviesQuery } from '../api/moviesApi'
 import Slider from '../../../widgets/Slider/Slider'
 import { SelectedSection } from '../../../widgets/SelectedSection/SelectedSection'
 import { moviesCollection } from '../module/mockData'
-import type { MovieThemeParam } from '../api/moviesApi.types'
+import type { MovieThemeParam, FilmApiTypes } from '../api/moviesApi.types'
+import { useEffect, useState } from 'react'
 
+//updatedData: FilmApiTypes
 export function Movies(){
-
+  const [actualData, setActualData] = useState<FilmApiTypes>()
   const {data, isLoading} = useFetchMoviesQuery({
-    theme: 'ZOMBIE_THEME',
+    type: 'ZOMBIE_THEME',
     page: 1
   })
 
+  useEffect(() => {
+    setActualData(data)
+  }, [data])
+
   const [fetchMovies, {data: updatedData, isFetching}]= useLazyFetchMoviesQuery()
-  console.log("DATA :", updatedData)
+  console.log(updatedData)
+
+const handleFetchMovies = async (theme: MovieThemeParam) => {
+  const result = await fetchMovies({
+    type: theme,
+    page: 1
+  });
   
-  const handleFetchMovies = (theme: MovieThemeParam) => {
-    fetchMovies({
-      theme: theme,
-      page: 1
-    })
+  if (result.data) {
+    setActualData(result.data)
   }
+}
 
   if(isLoading) return <div>Loader...</div>
 
   if(!data) return <div>Error</div>
+
+  console.log('DATA: ',actualData?.items)
 
   return (
     <div className={s.container}>
@@ -39,7 +51,9 @@ export function Movies(){
       </div>
 
       <div className={s.slider__container}>
-        <Slider items={data.items}/>
+        {
+          actualData && <Slider items={actualData.items}/>
+        }
       </div>
     </div>
   )
